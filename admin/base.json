@@ -88,6 +88,51 @@
  ],
  "projects": [
   {
+   "id": "venus",
+   "number": "1",
+   "title": "Venus Electric Sales Dashboard",
+   "tool": "Power BI",
+   "pages": "5 pages",
+   "theme": "orange",
+   "tags": [
+    "Power Query",
+    "DAX",
+    "Data Modeling",
+    "KPI Tracking",
+    "Sales Analytics"
+   ],
+   "summary": "A sales and liquidity report for an electrical tools and lighting retailer with three branches, built around one question: where does the money come from, and where is it stuck? A dark, app-style home page leads to four pages for sales, inventory and cash, with insight cards that read out the key finding on each page.",
+   "impact": "Shows a business owner that profit is not cash: 80.3% of invoice value is on credit, so profit looked healthy while cumulative net cash flow stayed below zero for two months, and 799K EGP (26% of stock value) sits on the shelf unsold.",
+   "highlights": [
+    "Overview: sales trend by month, branch split and payment methods, with the top finding in a rotating insight card.",
+    "Sales Analysis: quantity sold, average invoice, item Pareto, customer concentration and top items, where one customer alone is 47.7% of gross invoice value.",
+    "Inventory: 3.10M EGP of stock at cost across 1,240 items, with stagnant stock, adjustments, branch split and top items by value.",
+    "Cash & Liquidity: collections vs payments by month, monthly expenses, cumulative net cash flow and what the 85K EGP of available liquidity is made of.",
+    "Prepared in Power Query: fixed text-typed dates and quantities, normalised unit cost against the unit sold, and built a star schema around a calendar table with a separate measures table."
+   ],
+   "metrics": [
+    {
+     "value": "3.88M",
+     "label": "Sales (EGP)"
+    },
+    {
+     "value": "5.8K",
+     "label": "Invoices"
+    },
+    {
+     "value": "3.10M",
+     "label": "Stock at cost (EGP)"
+    },
+    {
+     "value": "85K",
+     "label": "Liquidity (EGP)"
+    }
+   ],
+   "linkedin": "",
+   "github": "https://github.com/Zeyada0/venus-electric-sales-dashboard",
+   "imgCount": 5
+  },
+  {
    "id": "sallah",
    "number": "1",
    "title": "Sallah Call Center Dashboard",
@@ -639,7 +684,18 @@
   "Avg daily produced": "متوسط الإنتاج اليومي",
   "Produced vs distributed": "الإنتاج مقابل التوزيع",
   "Data View": "عرض البيانات",
-  "All rights reserved": "جميع الحقوق محفوظة"
+  "All rights reserved": "جميع الحقوق محفوظة",
+  "A sales and liquidity report for an electrical tools and lighting retailer with three branches, built around one question: where does the money come from, and where is it stuck? A dark, app-style home page leads to four pages for sales, inventory and cash, with insight cards that read out the key finding on each page.": "تقرير مبيعات وسيولة لتاجر أدوات كهرباء وإضاءة عنده ثلاثة فروع، مبني على سؤال واحد: الفلوس بتيجي منين وفين محبوسة؟ صفحة رئيسية بتصميم تطبيق داكن بتوصّل لأربع صفحات للمبيعات والمخزون والسيولة، وفيها كروت رؤى بتعرض أهم نتيجة في كل صفحة.",
+  "Shows a business owner that profit is not cash: 80.3% of invoice value is on credit, so profit looked healthy while cumulative net cash flow stayed below zero for two months, and 799K EGP (26% of stock value) sits on the shelf unsold.": "بيوضّح لصاحب الشغل إن الربح مش هو الكاش: 80.3% من قيمة الفواتير بالأجل، فالربح كان باين كويس بينما صافي التدفق النقدي التراكمي فضل تحت الصفر لمدة شهرين، و799 ألف جنيه (26% من قيمة المخزون) واقفة على الرف من غير بيع.",
+  "Overview: sales trend by month, branch split and payment methods, with the top finding in a rotating insight card.": "نظرة عامة: اتجاه المبيعات بالشهر وتوزيعها على الفروع وطرق الدفع، مع أهم نتيجة في كارت رؤى متغيّر.",
+  "Sales Analysis: quantity sold, average invoice, item Pareto, customer concentration and top items, where one customer alone is 47.7% of gross invoice value.": "تحليل المبيعات: الكمية المباعة ومتوسط الفاتورة وتحليل باريتو للأصناف وتركّز العملاء وأعلى الأصناف، وعميل واحد بس يمثّل 47.7% من إجمالي قيمة الفواتير.",
+  "Inventory: 3.10M EGP of stock at cost across 1,240 items, with stagnant stock, adjustments, branch split and top items by value.": "المخزون: 3.10 مليون جنيه مخزون بالتكلفة في 1,240 صنف، مع المخزون الراكد والتسويات وتوزيع الفروع وأعلى الأصناف قيمة.",
+  "Cash & Liquidity: collections vs payments by month, monthly expenses, cumulative net cash flow and what the 85K EGP of available liquidity is made of.": "النقد والسيولة: التحصيل مقابل المدفوعات بالشهر والمصروفات الشهرية وصافي التدفق النقدي التراكمي وتكوين السيولة المتاحة (85 ألف جنيه).",
+  "Prepared in Power Query: fixed text-typed dates and quantities, normalised unit cost against the unit sold, and built a star schema around a calendar table with a separate measures table.": "التجهيز في Power Query: تصحيح التواريخ والكميات المخزّنة كنص، وتوحيد تكلفة الوحدة مع وحدة البيع، وبناء مخطط نجمي حوالين جدول تقويم مع جدول مقاييس منفصل.",
+  "Sales (EGP)": "المبيعات (جنيه)",
+  "Invoices": "الفواتير",
+  "Stock at cost (EGP)": "المخزون بالتكلفة (جنيه)",
+  "Liquidity (EGP)": "السيولة (جنيه)"
  },
  "tips": {
   "Power BI": "Interactive dashboards that turn data into clear business views.",
