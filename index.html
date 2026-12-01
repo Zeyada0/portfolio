@@ -24,7 +24,7 @@ x.projects=(x.projects||[]).map(p=>({...p,shots:(p.shots||[]).map(s=>({...s,src:
 x.certs=(x.certs||[]).map(c=>({...c,img:abs(c.img)}));
 x.addPages=x.projects.reduce((a,p)=>a+(parseInt(p.pages)||1),0);
 window.__PF_X=x;window.__S=x.site=x.site||{};
-await import('./index-ext16.js');
+await import('./index-ext17.js');
 (function(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var stop=false,t0=Date.now();['wheel','touchmove','keydown','mousedown'].forEach(function(e){addEventListener(e,function(){stop=true},{passive:true})});
 (function go(){if(stop||Date.now()-t0>25000)return;var el=document.getElementById(h);if(el){var y=el.getBoundingClientRect().top+scrollY-84;if(Math.abs(scrollY-y)>8)scrollTo(0,y);if(Date.now()-t0>4000&&Math.abs(scrollY-y)<=8)return}setTimeout(go,250)})()})();
 </script>
