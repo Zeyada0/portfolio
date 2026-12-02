@@ -99,7 +99,18 @@
       "Python library for reading and writing Excel files automatically.": "مكتبة بايثون لقراءة وكتابة ملفات Excel تلقائيا.",
       "Checking with statistics whether a pattern in data is real or just chance.": "التأكد إحصائيا هل النمط في البيانات حقيقي ولا صدفة.",
       "Measuring how strongly two things move together.": "قياس قوة ارتباط حاجتين ببعض.",
-      "Fixing missing values, duplicates and wrong types in raw data using code.": "إصلاح القيم الناقصة والمكررة والأنواع الغلط في البيانات الخام بالكود."
+      "Fixing missing values, duplicates and wrong types in raw data using code.": "إصلاح القيم الناقصة والمكررة والأنواع الغلط في البيانات الخام بالكود.",
+      "A five-page report for a consumer electronics and appliances retailer, built around one question: where is the business growing, what is it costing, and which movements actually matter? A dark navy side menu, animated KPI cards and a Key Insights card on every page read out the main finding, so the report answers the question before anyone has to dig.": "تقرير من خمس صفحات لتاجر أجهزة إلكترونية وأجهزة منزلية، مبني حوالين سؤال واحد: فين البيزنس بيكبر، وبيكلفه كام، وإيه الحركات اللي فعلاً فارقة؟ قايمة جانبية كحلي داكنة، وكروت مؤشرات متحركة، وكارت رؤى رئيسية في كل صفحة بيقول أهم نتيجة، فالتقرير بيجاوب قبل ما حد يحتاج يحفر.",
+      "Shows that 22.1% sales growth is mostly price and mix, not volume: units grew 6.0% while average unit price rose 14.4%. November is the biggest month, but its margin falls to about 10% against 15 to 17% elsewhere because discounts reach about 14% of gross sales, so the busiest month gives away the most profit.": "بيوضح إن نمو المبيعات 22.1% معظمه سعر وتشكيلة مش حجم: الوحدات زادت 6.0% وسعر الوحدة المتوسط زاد 14.4%. نوفمبر أكبر شهر، بس هامش الربح فيه بينزل لحوالي 10% مقابل 15 لـ 17% في باقي الشهور، لأن الخصومات بتوصل لحوالي 14% من إجمالي المبيعات، يعني أنشط شهر هو اللي بيضيّع أكتر ربح.",
+      "Sales: 221.4M realized sales, 10,102 orders and growth against last year, with the monthly trend, category, brand and top product mix.": "المبيعات: 221.4M مبيعات محققة و10,102 أوردر ونمو عن السنة اللي فاتت، مع الاتجاه الشهري وتوزيع الفئات والماركات وأفضل المنتجات.",
+      "Profit and Products: 35.3M profit at a 15.04% margin, units sold, average unit price and sales share by price band.": "الربح والمنتجات: 35.3M ربح بهامش 15.04%، والوحدات المباعة ومتوسط سعر الوحدة ونسبة المبيعات حسب الشريحة السعرية.",
+      "Customers: active and first-time buyers by month, acquisition channels and loyalty tiers.": "العملاء: العملاء النشطين والجدد شهر بشهر، وقنوات الاكتساب ومستويات الولاء.",
+      "Orders and Delivery: order volume, delivery days, failed and late deliveries by governorate and courier.": "الأوردرات والتوصيل: حجم الأوردرات وأيام التوصيل والتوصيل الفاشل والمتأخر حسب المحافظة وشركة الشحن.",
+      "Returns: returned and refunded value, return rate by category, brand and reason. Returned value is up 25.4% but the rate is flat (2.36% vs 2.34%), so returns grew with sales.": "المرتجعات: القيمة المرتجعة والمستردة ونسبة المرتجع حسب الفئة والماركة والسبب. القيمة المرتجعة زادت 25.4% بس النسبة ثابتة (2.36% مقابل 2.34%)، يعني المرتجعات كبرت مع المبيعات.",
+      "Modeling: every card is a live DAX measure inside an HTML Content visual, with first-time buyers defined by the first order ever and returns tied to the original order month.": "النمذجة: كل كارت هو مقياس DAX حي جوه HTML Content visual، والعميل الجديد معرّف بأول أوردر في تاريخه، والمرتجع مربوط بشهر الأوردر الأصلي.",
+      "Realized sales": "المبيعات المحققة",
+      "Sales growth (YoY)": "نمو المبيعات (سنوي)",
+      "Return rate": "نسبة المرتجعات"
     },
     "tips": {
       "Python": "Programming language used to clean, analyze and automate work with data.",
