@@ -72,38 +72,6 @@
       ],
       "video": "./vid-dream2000-d2k7a91c.mp4",
       "poster": "./vid-dream2000-poster-d2k7a91c.jpg"
-    },
-    {
-      "id": "p-zz-test-project-c15pge",
-      "title": "ZZ Test Project",
-      "tool": "Power BI",
-      "pages": "2 pages",
-      "theme": "navy",
-      "tags": [
-        "DAX",
-        "Testing"
-      ],
-      "summary": "A test project used to verify the admin page.",
-      "highlights": [
-        "First insight",
-        "Second insight"
-      ],
-      "impact": "Learned that the flow works.",
-      "metrics": [],
-      "linkedin": "",
-      "github": "",
-      "shots": [
-        {
-          "src": "uploads/zz-test-project-1-42djhs.jpg",
-          "label": "Overview"
-        },
-        {
-          "src": "uploads/zz-test-project-2-f3exvb.jpg",
-          "label": "Details"
-        }
-      ],
-      "video": "./vid-zz-test-project-68154ae4.mp4",
-      "poster": "./vid-zz-test-project-poster-68154ae4.jpg"
     }
   ],
   "certs": [],
@@ -187,12 +155,6 @@
       "projects": [
         "dream2000"
       ]
-    },
-    "edits": {
-      "baladna": {
-        "video": "./vid-baladna-te5t0001.mp4",
-        "poster": "./vid-baladna-poster-te5t0001.jpg"
-      }
     }
   }
 }
