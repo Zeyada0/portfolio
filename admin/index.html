@@ -78,6 +78,13 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;direction
 @media(max-width:640px){.types{grid-template-columns:1fr}.type{display:flex;gap:12px;align-items:center}.type .ic{margin:0}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 120px}.hlinks{width:100%;margin:0}header{flex-wrap:wrap}}
 h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns:minmax(0,340px)}#vPrev video{width:100%;max-height:220px;background:#000}.fname{font-size:12.5px;color:var(--mut);margin-top:6px;direction:ltr;text-align:start}
 @media(max-width:640px){.step{gap:8px}.step>i{width:22px;height:22px;font-size:12px}.card{padding:16px}.step>i{margin-top:4px}}
+.sw-t{font-size:12.5px;color:var(--mut);margin:14px 0 8px;letter-spacing:.5px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:640px){.sw{grid-template-columns:repeat(3,1fr)}}
+.swb{font:inherit;color:var(--cream);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;transition:.2s}
+.swb:hover{transform:translateY(-2px);border-color:var(--gold)}
+.swb i{width:32px;height:32px;border-radius:50%;display:block;background-image:radial-gradient(circle at 30% 26%,rgba(255,255,255,.6),rgba(255,255,255,0) 58%);box-shadow:0 0 0 2px rgba(255,255,255,.08),0 0 18px var(--g)}
+.swb b{font-size:13px;line-height:1.2}.swb small{font-size:11px;color:var(--mut)}
+.swb.on{border-color:var(--gold);background:rgba(201,164,94,.14);box-shadow:0 0 0 1px var(--gold) inset}
 </style></head><body><div class="wrap">
 <header><div class="logo">ZA</div><h1>إدارة البورتفوليو<small>لوحة التحكم الخاصة بيك: ضيف وعدّل كل حاجة في الموقع من هنا</small></h1><div class="hlinks"><a href="../" target="_blank">🌐 فتح الموقع</a><a href="#" id="logout">🔑 تغيير التوكن / خروج</a></div></header>
 
@@ -142,7 +149,9 @@ h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns
     <label>لينك LinkedIn <small>(اختياري)</small></label><input type="url" id="pLi" placeholder="https://...">
     <label>لينك GitHub <small>(اختياري، تقدر تحط الاتنين)</small></label><input type="url" id="pGh" placeholder="https://github.com/...">
     <label>لون الكارت <small>Theme</small></label>
-    <select id="pTheme"><option value="">تلقائي</option><option value="navy">Navy</option><option value="gold">Gold</option><option value="teal">Teal</option><option value="sport">Sport</option><option value="purple">Purple</option><option value="rose">Rose</option><option value="orange">Orange</option><option value="red">Red</option><option value="sky">Sky</option><option value="lime">Lime</option></select><div style="font-size:12px;opacity:.8;margin-top:6px;line-height:1.9">اللون ده هو لون التمييز (accent) في كارت المشروع: الخط والأيقونات والتوهج. <span style="color:#6b8ef0">● Navy أزرق</span> · <span style="color:#d9bd8a">● Gold دهبي</span> · <span style="color:#3fc4c9">● Teal تركواز</span> · <span style="color:#4cd598">● Sport أخضر</span> · <span style="color:#a98af0">● Purple بنفسجي</span> · <span style="color:#f27aa5">● Rose وردي</span> · <span style="color:#f5a05c">● Orange برتقالي</span> · <span style="color:#f2777a">● Red أحمر</span> · <span style="color:#6cc0f5">● Sky سماوي</span> · <span style="color:#aadb55">● Lime ليموني</span>. تلقائي = Gold لو الأداة Tableau، وغير كده Navy.</div>
+    <select id="pTheme" class="hidden"><option value="">auto</option></select>
+    <div id="themeGrid"></div>
+    <div class="hint">اللون ده هو لون التمييز (accent) في كارت المشروع: الخط والأرقام والتوهج. "تلقائي" = Gold لو الأداة Tableau، وغير كده Navy.</div>
     <button class="btn primary" type="submit">💾 احفظ المشروع على الموقع</button>
   </form>
 
@@ -188,6 +197,15 @@ function pick(k){kind=k;$('tCert').classList.toggle('on',k==='c');$('tProj').cla
 $('tCert').onclick=()=>pick('c');$('tProj').onclick=()=>pick('p');$('tVid').onclick=()=>pick('v');
 for(let i=0;i<4;i++){const d=document.createElement('div');d.className='kpi';d.innerHTML='<input type="text" placeholder="القيمة 4.6M" class="kv"><input type="text" placeholder="الاسم Total sales" class="kl">';$('kpis').appendChild(d)}
 
+const THEMES={basic:[["navy", "Navy", "أزرق", "#6b8ef0"], ["gold", "Gold", "دهبي", "#d9bd8a"], ["teal", "Teal", "تركواز", "#3fc4c9"], ["sport", "Sport", "أخضر", "#4cd598"], ["purple", "Purple", "بنفسجي", "#a98af0"], ["rose", "Rose", "وردي", "#f27aa5"], ["orange", "Orange", "برتقالي", "#f5a05c"], ["red", "Red", "أحمر", "#f2777a"], ["sky", "Sky", "سماوي", "#6cc0f5"], ["lime", "Lime", "ليموني", "#aadb55"]],premium:[["champagne", "Champagne", "شامبين", "#ecd9a8"], ["emerald", "Emerald", "زمردي", "#46d6a4"], ["sapphire", "Sapphire", "ياقوتي", "#6f9bff"], ["burgundy", "Burgundy", "خمري", "#e0607f"], ["copper", "Copper", "نحاسي", "#e8a070"], ["midnight", "Midnight", "نيلي", "#9aa0ff"], ["ice", "Ice", "ثلجي", "#7fe3f2"], ["mauve", "Mauve", "موف", "#d6a3cf"]]};
+(function(){const sel=$('pTheme'),g=$('themeGrid');
+  [...THEMES.basic,...THEMES.premium].forEach(t=>{const o=document.createElement('option');o.value=t[0];o.textContent=t[1];sel.appendChild(o)});
+  const mk=(title,list)=>{const h=document.createElement('div');h.className='sw-t';h.textContent=title;g.appendChild(h);const w=document.createElement('div');w.className='sw';
+    list.forEach(t=>{const b=document.createElement('button');b.type='button';b.className='swb';b.dataset.v=t[0];b.style.setProperty('--g',t[3]+'88');b.innerHTML='<i style="background-color:'+t[3]+'"></i><b>'+t[1]+'</b><small>'+t[2]+'</small>';b.onclick=()=>{sel.value=t[0];sync()};w.appendChild(b)});g.appendChild(w)};
+  mk('الألوان الأساسية',[['','Auto','تلقائي','#c9b27e'],...THEMES.basic]);mk('✨ ألوان فاخرة (Premium)',THEMES.premium);
+  function sync(){g.querySelectorAll('.swb').forEach(b=>b.classList.toggle('on',b.dataset.v===sel.value))}
+  $('fProj').addEventListener('reset',()=>setTimeout(sync,0));sync();
+})();
 // image helpers
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}
 async function toJpegB64(file,max=2400){
@@ -407,7 +425,7 @@ async function renderMg(){
     d=card('📊 المشاريع|الأسهم بتغير الترتيب، تعديل بيفتح النصوص، إخفاء بيشيل المشروع من الموقع من غير ما يتمسح، 🎬 بيضيف فيديو أو صور.');
     const delItem=(id,name)=>saveSite(c=>{c.projects=(c.projects||[]).filter(x=>x.id!==id);c.certs=(c.certs||[]).filter(x=>x.id!==id);c.site.hidden=c.site.hidden.filter(x=>x!==id);if(BASE.projects.some(x=>x.id===id)||BASE.certs.some(x=>x.id===id))c.site.deleted=[...(c.site.deleted||[]),id];delete c.site.edits[id];['projects','certs'].forEach(k=>{if(c.site.order[k])c.site.order[k]=c.site.order[k].filter(x=>x!==id)})},'Delete '+name);
     const moveIn=(list,i,dir,key)=>{const g=x=>key==='p'?grp(x):'c';let j=i+dir;while(j>=0&&j<list.length&&g(list[j])!==g(list[i]))j+=dir;if(j<0||j>=list.length)throw new Error('مفيش مكان تتحرك ليه');const ids=list.map(x=>x.id);[ids[i],ids[j]]=[ids[j],ids[i]];return ids};
-    const pf=[{k:'title',l:'الاسم'},{k:'tool',l:'الأداة',t:'select',o:['Power BI','Excel','Tableau']},{k:'pages',l:'الصفحات',h:'مثال: 3 pages'},{k:'summary',l:'الوصف',t:'area',ar:true},{k:'highlights',l:'Insights',h:'كل سطر نقطة',t:'lines',ar:true},{k:'impact',l:'اللي استفدناه (IMPACT)',t:'area',ar:true},{k:'tags',l:'المهارات',h:'افصل بفاصلة',t:'csv'},{k:'metrics',l:'الأرقام الرئيسية',h:'كل سطر: القيمة | الاسم',t:'kpis',ar:true},{k:'linkedin',l:'لينك LinkedIn'},{k:'github',l:'لينك GitHub'},{k:'theme',l:'اللون',t:'select',o:['navy','gold','teal','sport','purple','rose','orange','red','sky','lime']}];
+    const pf=[{k:'title',l:'الاسم'},{k:'tool',l:'الأداة',t:'select',o:['Power BI','Excel','Tableau']},{k:'pages',l:'الصفحات',h:'مثال: 3 pages'},{k:'summary',l:'الوصف',t:'area',ar:true},{k:'highlights',l:'Insights',h:'كل سطر نقطة',t:'lines',ar:true},{k:'impact',l:'اللي استفدناه (IMPACT)',t:'area',ar:true},{k:'tags',l:'المهارات',h:'افصل بفاصلة',t:'csv'},{k:'metrics',l:'الأرقام الرئيسية',h:'كل سطر: القيمة | الاسم',t:'kpis',ar:true},{k:'linkedin',l:'لينك LinkedIn'},{k:'github',l:'لينك GitHub'},{k:'theme',l:'اللون',t:'select',o:['navy','gold','teal','sport','purple','rose','orange','red','sky','lime','champagne','emerald','sapphire','burgundy','copper','midnight','ice','mauve']}];
     ['Power BI','Excel','Tableau'].forEach(gn=>{
       const sub=document.createElement('div');sub.className='hint';sub.textContent=gn;d.appendChild(sub);
       projs.forEach((p,i)=>{if(grp(p)!==gn)return;const isHid=hid.includes(p.id);const r=document.createElement('div');r.className='item'+(isHid?' dim':'');r.innerHTML='<span>'+esc(p.title)+(isHid?' (مخفي)':'')+'</span>';const g=document.createElement('div');g.className='row2';
