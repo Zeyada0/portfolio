@@ -76,6 +76,7 @@ ol{padding-inline-start:20px;line-height:2;font-size:15px}
 code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 .note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(201,164,94,.08);border:1px solid var(--line);font-size:13.5px;color:var(--cream);margin-top:18px}
 @media(max-width:640px){.types{grid-template-columns:1fr}.type{display:flex;gap:12px;align-items:center}.type .ic{margin:0}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 120px}.hlinks{width:100%;margin:0}header{flex-wrap:wrap}}
+h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns:minmax(0,340px)}#vPrev video{width:100%;max-height:220px;background:#000}.fname{font-size:12.5px;color:var(--mut);margin-top:6px;direction:ltr;text-align:start}
 </style></head><body><div class="wrap">
 <header><div class="logo">ZA</div><h1>إدارة البورتفوليو<small>لوحة التحكم الخاصة بيك: ضيف وعدّل كل حاجة في الموقع من هنا</small></h1><div class="hlinks"><a href="../" target="_blank">🌐 فتح الموقع</a><a href="#" id="logout">🔑 تغيير التوكن / خروج</a></div></header>
 
@@ -231,7 +232,7 @@ async function fillVid(pre){
     if(pre)sel.value=pre;sel.onchange=()=>show('vImgsBox',sel.selectedOptions[0].dataset.own==='1');sel.onchange();
   }catch(e){sel.innerHTML='<option value="">مشكلة في التحميل</option>'}
 }
-$('vFile').onchange=async e=>{const f=e.target.files[0];$('vPrev').innerHTML='';if(!f)return;const t=document.createElement('div');t.className='thumb';const v=document.createElement('video');v.src=URL.createObjectURL(f);v.muted=true;v.style.cssText='width:100%;border-radius:10px';v.controls=true;t.appendChild(v);$('vPrev').appendChild(t)};
+$('vFile').onchange=async e=>{const f=e.target.files[0];$('vPrev').innerHTML='';if(!f)return;const t=document.createElement('div');t.className='thumb';const v=document.createElement('video');v.src=URL.createObjectURL(f);v.muted=true;v.style.cssText='width:100%;border-radius:10px';v.controls=true;t.appendChild(v);const nm=document.createElement('div');nm.className='fname';nm.textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB'+(f.size>90*1048576?' (أكبر من 90MB!)':'');t.appendChild(nm);$('vPrev').appendChild(t)};
 $('fVid').onsubmit=async e=>{e.preventDefault();const b=e.submitter;
   const vf=$('vFile').files[0],imgs=[...$('vImgs').files],pf=$('vPoster').files[0],id=$('vProj').value;
   if(!id){say('❌ اختار المشروع.','err');return}
@@ -240,7 +241,7 @@ $('fVid').onsubmit=async e=>{e.preventDefault();const b=e.submitter;
   try{
     const c=await getContent();const files=[];const opt=$('vProj').selectedOptions[0];const title=opt.textContent;const own=opt.dataset.own==='1';
     const patch={};
-    if(vf){const vv=await prepVideo(vf,pf,own?slug(title).slice(0,24).replace(/-$/,''):id);files.push(...vv.files);patch.video=vv.video;patch.poster=vv.poster}
+    if(vf){const vv=await prepVideo(vf,pf,own?slug(title).split('-').slice(0,2).join('-'):id);files.push(...vv.files);patch.video=vv.video;patch.poster=vv.poster}
     let newShots=[];
     if(imgs.length){if(!own)throw new Error('الصور الإضافية للمشاريع اللي اتضافت من هنا بس');
       for(let i=0;i<imgs.length;i++){const b64=await toJpegB64(imgs[i],2400);const path='uploads/'+slug(title)+'-x-'+rid()+'.jpg';files.push({path,b64});newShots.push({src:path,label:'Page '+((((c.projects.find(p=>p.id===id)||{}).shots||[]).length)+i+1)})}}
