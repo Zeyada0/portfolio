@@ -77,6 +77,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;direction
 .note{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(201,164,94,.08);border:1px solid var(--line);font-size:13.5px;color:var(--cream);margin-top:18px}
 @media(max-width:640px){.types{grid-template-columns:1fr}.type{display:flex;gap:12px;align-items:center}.type .ic{margin:0}.row{grid-template-columns:1fr}.wrap{padding:16px 12px 120px}.hlinks{width:100%;margin:0}header{flex-wrap:wrap}}
 h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns:minmax(0,340px)}#vPrev video{width:100%;max-height:220px;background:#000}.fname{font-size:12.5px;color:var(--mut);margin-top:6px;direction:ltr;text-align:start}
+@media(max-width:640px){.step{gap:8px}.step>i{width:22px;height:22px;font-size:12px}.card{padding:16px}.step>i{margin-top:4px}}
 </style></head><body><div class="wrap">
 <header><div class="logo">ZA</div><h1>إدارة البورتفوليو<small>لوحة التحكم الخاصة بيك: ضيف وعدّل كل حاجة في الموقع من هنا</small></h1><div class="hlinks"><a href="../" target="_blank">🌐 فتح الموقع</a><a href="#" id="logout">🔑 تغيير التوكن / خروج</a></div></header>
 
@@ -357,10 +358,10 @@ async function renderMg(){
     const mediaBtn=id=>{const b=document.createElement('button');b.className='btn ghost';b.textContent='🎬 فيديو / صور';b.onclick=()=>{tab('add');pick('v');fillVid(id);window.scrollTo({top:0,behavior:'smooth'})};return b};
     const btn=(txt,fn,cls)=>{const b=document.createElement('button');b.className='btn ghost '+(cls||'');b.textContent=txt;b.onclick=async()=>{b.disabled=true;try{await fn();say('✅ اتحفظ. هيظهر على الموقع بعد دقيقة أو اتنين.','ok');show('status',true);renderMg()}catch(e){fail(e);show('status',true);b.disabled=false}};return b};
     // profile
-    let d=card('👤 البيانات الأساسية والـ About|الاسم، المسمى، الجملة تحت الاسم، نص About، الإيميل، الواتساب وروابط LinkedIn وGitHub.');
+    let d=card('👤 البيانات الأساسية والـ About|الاسم، المسمى، الجملة تحت الاسم، نص About، الإيميل، الواتساب وروابط LinkedIn و GitHub.');
     d.appendChild(btn('تعديل',async()=>{const PF=[{k:'name',l:'الاسم'},{k:'title',l:'المسمى الوظيفي',ar:true},{k:'tagline',l:'الجملة تحت الاسم',ar:true},{k:'about',l:'نص About',h:'سطر فاضي بين كل فقرة',t:'paras',ar:true},{k:'location',l:'البلد'},{k:'email',l:'الإيميل'},{k:'phone',l:'الرقم (بيظهر في زرار الواتساب)',h:'لو غيرته، لينك الواتساب بيتغير تلقائي'},{k:'whatsapp',l:'لينك واتساب',h:'مثال https://wa.me/201012345678'},{k:'linkedin',l:'لينك LinkedIn'},{k:'github',l:'لينك GitHub'}];const v=await ask('البيانات الأساسية',PF,prof);if(!v)throw new Error('تم الإلغاء');const fl=PF;const nv=cleanV(v);const dg=String(nv.phone||'').replace(/\D/g,'');if(dg&&nv.phone!==prof.phone&&nv.whatsapp===prof.whatsapp)nv.whatsapp='https://wa.me/'+dg;await saveSite(c=>{applyAr(c,fl,v);c.site.profile=nv},'Edit profile')}));
     // hero badges + learning + counters
-    d=card('🏷️ الـ Open to work وكارت Learning والعدادات|البادج الأخضر، كارت Currently learning، وأرقام Dashboards وProjects في الصفحة (بتتحسب لوحدها لو سيبتها فاضية).');
+    d=card('🏷️ الـ Open to work وكارت Learning والعدادات|البادج الأخضر، كارت Currently learning، وأرقام Dashboards و Projects في الصفحة (بتتحسب لوحدها لو سيبتها فاضية).');
     d.appendChild(btn('تعديل',async()=>{const L=S.learning||{},C=S.counters||{};const BF=[
       {k:'otw',l:'بادج Open to work',t:'select',o:['ظاهر','مخفي']},{k:'otwText',l:'نص البادج',h:'اتركه فاضي = Open to work',ar:true},
       {k:'lhide',l:'كارت "Currently learning"',t:'select',o:['ظاهر','مخفي']},{k:'licon',l:'أيقونة الكارت',t:'select',o:['python','sql','excel','bi','tableau']},{k:'ltitle',l:'عنوان الكارت',h:'اكتب أي حاجة، مثلا Currently learning: SQL',ar:true},{k:'lsub',l:'السطر الصغير تحته',ar:true},
