@@ -1,5 +1,73 @@
 {
-  "projects": [],
+  "projects": [
+    {
+      "id": "dream2000",
+      "category": "powerbi",
+      "number": "1",
+      "title": "Dream 2000 Sales and Operations Dashboard",
+      "tool": "Power BI",
+      "pages": "5 pages",
+      "theme": "teal",
+      "tags": [
+        "DAX",
+        "HTML Content Visuals",
+        "Data Modeling",
+        "KPI Tracking",
+        "Retail Analytics"
+      ],
+      "summary": "A five-page report for a consumer electronics and appliances retailer, built around one question: where is the business growing, what is it costing, and which movements actually matter? A dark navy side menu, animated KPI cards and a Key Insights card on every page read out the main finding, so the report answers the question before anyone has to dig.",
+      "impact": "Shows that 22.1% sales growth is mostly price and mix, not volume: units grew 6.0% while average unit price rose 14.4%. November is the biggest month, but its margin falls to about 10% against 15 to 17% elsewhere because discounts reach about 14% of gross sales, so the busiest month gives away the most profit.",
+      "highlights": [
+        "Sales: 221.4M realized sales, 10,102 orders and growth against last year, with the monthly trend, category, brand and top product mix.",
+        "Profit and Products: 35.3M profit at a 15.04% margin, units sold, average unit price and sales share by price band.",
+        "Customers: active and first-time buyers by month, acquisition channels and loyalty tiers.",
+        "Orders and Delivery: order volume, delivery days, failed and late deliveries by governorate and courier.",
+        "Returns: returned and refunded value, return rate by category, brand and reason. Returned value is up 25.4% but the rate is flat (2.36% vs 2.34%), so returns grew with sales.",
+        "Modeling: every card is a live DAX measure inside an HTML Content visual, with first-time buyers defined by the first order ever and returns tied to the original order month."
+      ],
+      "metrics": [
+        {
+          "value": "221.4M",
+          "label": "Realized sales"
+        },
+        {
+          "value": "+22.1%",
+          "label": "Sales growth (YoY)"
+        },
+        {
+          "value": "35.3M",
+          "label": "Total profit"
+        },
+        {
+          "value": "2.36%",
+          "label": "Return rate"
+        }
+      ],
+      "github": "https://github.com/Zeyada0/dream-2000-dashboard",
+      "shots": [
+        {
+          "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/01-sales.jpg",
+          "label": "Sales"
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/02-profit.jpg",
+          "label": "Profit & Products"
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/03-customers.jpg",
+          "label": "Customers"
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/04-orders.jpg",
+          "label": "Orders & Delivery"
+        },
+        {
+          "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/05-returns.jpg",
+          "label": "Returns"
+        }
+      ]
+    }
+  ],
   "certs": [],
   "site": {
     "ar": {
@@ -61,6 +129,11 @@
       "Hypothesis Testing": "Checking with statistics whether a pattern in data is real or just chance.",
       "Correlation Analysis": "Measuring how strongly two things move together.",
       "Data Cleaning with Python": "Fixing missing values, duplicates and wrong types in raw data using code."
+    },
+    "order": {
+      "projects": [
+        "dream2000"
+      ]
     }
   }
 }
