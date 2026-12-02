@@ -157,7 +157,7 @@ code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;direction
   <div id="status" class="status hidden"></div>
 
   <div class="card" id="manage">
-    <b>اللي ضفته من هنا</b>
+    <h2>اللي ضفته من هنا</h2><p class="sub">المشاريع والشهادات اللي اتضافت من الصفحة دي. زرار حذف بيمسحها من الموقع.</p>
     <div id="added"><div class="hint">لسه مفيش.</div></div>
   </div>
 </div>
@@ -240,7 +240,7 @@ $('fVid').onsubmit=async e=>{e.preventDefault();const b=e.submitter;
   try{
     const c=await getContent();const files=[];const opt=$('vProj').selectedOptions[0];const title=opt.textContent;const own=opt.dataset.own==='1';
     const patch={};
-    if(vf){const vv=await prepVideo(vf,pf,slug(title).slice(0,20));files.push(...vv.files);patch.video=vv.video;patch.poster=vv.poster}
+    if(vf){const vv=await prepVideo(vf,pf,own?slug(title).slice(0,24).replace(/-$/,''):id);files.push(...vv.files);patch.video=vv.video;patch.poster=vv.poster}
     let newShots=[];
     if(imgs.length){if(!own)throw new Error('الصور الإضافية للمشاريع اللي اتضافت من هنا بس');
       for(let i=0;i<imgs.length;i++){const b64=await toJpegB64(imgs[i],2400);const path='uploads/'+slug(title)+'-x-'+rid()+'.jpg';files.push({path,b64});newShots.push({src:path,label:'Page '+((((c.projects.find(p=>p.id===id)||{}).shots||[]).length)+i+1)})}}
