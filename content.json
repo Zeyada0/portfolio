@@ -46,6 +46,10 @@
       "github": "https://github.com/Zeyada0/dream-2000-dashboard",
       "shots": [
         {
+          "src": "./dream2000-home-d2k7a91c.jpg",
+          "label": "Home"
+        },
+        {
           "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/01-sales.jpg",
           "label": "Sales"
         },
@@ -65,7 +69,9 @@
           "src": "https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/05-returns.jpg",
           "label": "Returns"
         }
-      ]
+      ],
+      "video": "./vid-dream2000-d2k7a91c.mp4",
+      "poster": "./vid-dream2000-poster-d2k7a91c.jpg"
     }
   ],
   "certs": [],
