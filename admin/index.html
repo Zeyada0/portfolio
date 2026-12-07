@@ -307,7 +307,9 @@ function heroPreview(item){
   try{
     const box=$('heroPrev'),card=$('heroCard');if(!box||!card||!item)return;
     const shots=(item.shots||[]).slice();
-    const pick=shots.find(x=>!/^(home|cover|الرئيسية|الغلاف)$/i.test((x.label||'').trim()))||shots[0];
+    const isCover=l=>/^(home|cover|الرئيسية|الغلاف)$/i.test((l||'').trim());
+    const firstReal=()=>shots.find(x=>!isCover(x.label))||shots[0];
+    const pick=shots.length>=2?(isCover(shots[1].label)?firstReal():shots[1]):firstReal();
     const kp=(item.metrics||[]).slice(0,2).map(m=>{const l=(m.label||'').replace(/\s*\([^)]*\)/g,'').trim();return (m.value+' '+l).trim()}).filter(Boolean);
     const short=(item.title||'').replace(/\s+(?:Sales and Operations\s+)?Dashboards?$/i,'').replace(/\s+Sales$/i,'').trim()||item.title||'';
     const line=short+(pick&&pick.label?' — '+pick.label:'');
