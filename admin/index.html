@@ -100,6 +100,24 @@ h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns
 .hpFoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
 .hpFoot small{color:#6b7c90}
 </style>
+<style id="tokCss">
+.tokState{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);margin-top:2px}
+.tokState:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mut);flex:0 0 auto}
+.tokState.ok{color:var(--ok);border-color:rgba(111,207,151,.42)}
+.tokState.ok:before{background:var(--ok);box-shadow:0 0 8px rgba(111,207,151,.85)}
+.tokState.bad{color:var(--bad);border-color:rgba(240,112,107,.42)}
+.tokState.bad:before{background:var(--bad);box-shadow:0 0 8px rgba(240,112,107,.7)}
+.tokState.wait:before{background:var(--gold)}
+.tokMeta{font-size:12.5px;color:var(--mut);margin-top:9px;line-height:1.8}
+.tokRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tokRow input{flex:1 1 240px;width:auto;min-width:0}
+.tokRow .btn{white-space:nowrap;flex:0 0 auto;width:auto}
+.tokStepsWrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.tokStepsWrap b{color:var(--gold2);font-size:13.5px}
+.tokSteps{margin:8px 0 0;padding-inline-start:20px;line-height:1.9}
+.tokSteps li{margin:0}
+.tokSteps code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px;color:var(--cream)}
+</style>
 </head><body><div class="wrap">
 <header><div class="logo">ZA</div><h1>إدارة البورتفوليو<small>لوحة التحكم الخاصة بيك: ضيف وعدّل كل حاجة في الموقع من هنا</small></h1><div class="hlinks"><a href="../" target="_blank">🌐 فتح الموقع</a><a href="#" id="logout">🔑 تغيير التوكن / خروج</a></div></header>
 
@@ -120,6 +138,29 @@ h1{flex:1;min-width:0}select{text-overflow:ellipsis}#vPrev{grid-template-columns
 
 <div id="app" class="hidden">
   <div class="tabs"><button id="tabAdd" class="on">➕ إضافة حاجة جديدة</button><button id="tabMg">✏️ تعديل اللي موجود</button></div>
+  <div class="card" id="tokCard">
+    <h2>مفتاح GitHub (التوكن)</h2>
+    <p class="sub">الصفحة بتكتب على الريبو بالتوكن ده. لما يخلص أو يتلغي، حط واحد جديد هنا في أي وقت، والتوكن القديم بيتشال لوحده.</p>
+    <div id="tokState" class="tokState wait">بجرب التوكن…</div>
+    <div id="tokMeta" class="tokMeta"></div>
+    <div class="tokRow">
+      <input id="tokNew" type="password" placeholder="github_pat_..." autocomplete="off">
+      <button class="btn primary" id="tokSaveNew" type="button">احفظ التوكن الجديد</button>
+      <button class="btn ghost" id="tokRecheck" type="button">اتأكد إنه شغال</button>
+    </div>
+    <div id="tokMsg" class="hint"></div>
+    <div class="tokStepsWrap">
+      <b>لو محتاج توكن جديد، الخطوات:</b>
+      <ol class="tokSteps">
+        <li>افتح <a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">GitHub → Fine-grained token</a></li>
+        <li>Token name: <code>portfolio</code> · Expiration: سنة</li>
+        <li>Repository access: <b>Only select repositories</b> ثم اختار <code>portfolio</code></li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+        <li>Generate token، انسخه، والصقه في الخانة اللي فوق واضغط حفظ</li>
+      </ol>
+      <div class="hint">التوكن بيتحفظ في المتصفح ده بس، ومبيتبعتش لأي مكان غير GitHub.</div>
+    </div>
+  </div>
   <div id="mg" class="hidden"></div>
   <div class="card" id="typeCard">
     <h2>هتضيف إيه؟</h2><p class="sub">اختار نوع الإضافة. بعد ما تحفظ، التغيير بيظهر على الموقع خلال دقيقة أو اتنين.</p>
@@ -206,12 +247,53 @@ async function gh(path,opt={}){
 }
 function show(el,on){$(el).classList.toggle('hidden',!on)}
 function say(msg,cls){const s=$('status');s.className='status '+(cls||'');s.innerHTML=msg+(String(msg).startsWith('⏳')?'<div class="bar"><i></i></div>':'')+(cls?'<div class="hint" style="margin-top:4px">اضغط هنا لقفل الرسالة</div>':'');s.onclick=cls?()=>show('status',false):null}
+function fmtDay(d){try{return new Date(d).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}catch(e){return String(d)}}
+async function testTok(t){
+  const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!r.ok) throw new Error(r.status===401?'التوكن مرفوض (401)':r.status===403?'مفيش صلاحية على الريبو (403)':('HTTP '+r.status));
+  return r.headers.get('github-authentication-token-expiration')||'';
+}
+async function checkTok(){
+  const st=$('tokState'),meta=$('tokMeta');
+  if(!st||!meta)return;
+  const saved=localStorage.getItem('pf_token_saved_at');
+  st.className='tokState wait';st.textContent='بجرب التوكن…';meta.textContent='';
+  try{
+    const exp=await testTok(TOKEN);
+    st.className='tokState ok';st.textContent='شغال على ريبو portfolio';
+    const bits=[];
+    if(exp){const days=Math.ceil((new Date(exp)-Date.now())/86400000);
+      bits.push('الصلاحية لحد '+fmtDay(exp)+(days>=0?' (فاضل '+days+' يوم)':' (خلص خلاص)'))}
+    if(saved)bits.push('آخر مرة اتحفظ فيها توكن: '+fmtDay(saved));
+    if(!bits.length)bits.push('محفوظ على الجهاز ده، وGitHub مبعتش تاريخ صلاحية للتوكن ده.');
+    meta.textContent=bits.join(' · ');
+  }catch(e){
+    st.className='tokState bad';st.textContent='مش شغال: '+e.message;
+    meta.textContent=(saved?'آخر مرة اتحفظ فيها توكن: '+fmtDay(saved)+'. ':'')+'الصق توكن جديد تحت وهو هيشتغل على طول.';
+  }
+}
+$('tokRecheck').onclick=()=>checkTok();
+$('tokSaveNew').onclick=async()=>{
+  const v=$('tokNew').value.trim(),msg=$('tokMsg'),b=$('tokSaveNew');
+  if(!v){msg.style.color='var(--bad)';msg.textContent='الصق التوكن الأول.';return}
+  b.disabled=true;msg.style.color='var(--mut)';msg.textContent='بجرب التوكن الجديد…';
+  try{
+    await testTok(v);
+    TOKEN=v;localStorage.setItem('pf_token',v);localStorage.setItem('pf_token_saved_at',new Date().toISOString());
+    $('tokNew').value='';$('tokErr').textContent='';
+    msg.style.color='var(--ok)';msg.textContent='تمام، التوكن الجديد اتحفظ وهو شغال.';
+    await checkTok();
+  }catch(e){
+    msg.style.color='var(--bad)';msg.textContent='التوكن ده مش شغال: '+e.message+' — القديم زي ما هو.';
+  }
+  b.disabled=false;
+};
 async function boot(){
   if(!TOKEN){show('setup',true);show('app',false);return}
-  try{await gh('');show('setup',false);show('app',true);loadAdded()}
+  try{await gh('');show('setup',false);show('app',true);loadAdded();checkTok()}
   catch(e){TOKEN='';localStorage.removeItem('pf_token');show('app',false);show('setup',true);$('tokErr').textContent='التوكن مش شغال أو مش واخد صلاحية على ريبو portfolio ('+e.message+')';show('tokErr',true)}
 }
-$('saveTok').onclick=()=>{TOKEN=$('tok').value.trim();if(!TOKEN)return;localStorage.setItem('pf_token',TOKEN);boot()};
+$('saveTok').onclick=()=>{TOKEN=$('tok').value.trim();if(!TOKEN)return;localStorage.setItem('pf_token',TOKEN);localStorage.setItem('pf_token_saved_at',new Date().toISOString());boot()};
 $('logout').onclick=e=>{e.preventDefault();localStorage.removeItem('pf_token');TOKEN='';location.reload()};
 let kind='';
 function pick(k){kind=k;$('tCert').classList.toggle('on',k==='c');$('tProj').classList.toggle('on',k==='p');$('tVid').classList.toggle('on',k==='v');show('fCert',k==='c');show('fProj',k==='p');show('fVid',k==='v');if(k==='v')fillVid();show('status',false)}
