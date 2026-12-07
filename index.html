@@ -51,13 +51,13 @@ await import('./index-ext19.js');
 .hv5-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .hv5-slide.fit{background:#000}
 .hv5-slide.fit img{object-fit:contain}
-.hv5-chip{position:absolute;left:-34px;bottom:-46px;min-width:250px;padding:13px 17px 12px 15px;border-radius:14px;
+.hv5-chip{position:absolute;left:-34px;bottom:-46px;min-width:250px;max-width:320px;padding:13px 17px 12px 15px;border-radius:14px;
   background:linear-gradient(160deg,rgba(18,36,58,.92),rgba(11,25,43,.9));border:1px solid rgba(217,189,138,.26);
   box-shadow:0 24px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
 .hv5-chip b{display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d9bd8a}
 .hv5-chip b:before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px rgba(52,211,153,.9)}
-.hv5-chip strong{display:block;margin-top:9px;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#f8f5ee}
-.hv5-chip span{display:block;margin-top:5px;font-size:12px;color:#a9b8cb}
+.hv5-chip strong{display:block;margin-top:9px;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;color:#f8f5ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv5-chip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px;font-size:11.5px;line-height:1.4;color:#a9b8cb}
 .hv5-dots{display:flex;gap:5px;margin-top:10px}
 .hv5-dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.18);transition:width .4s ease,background .4s ease}
 .hv5-dots i.on{width:16px;background:#d9bd8a}
@@ -84,7 +84,7 @@ await import('./index-ext19.js');
 </style><script id="pf-hero-v5-js">/* Hero v5 — swaps the hero illustration for the rotating real-dashboard window. */
 (function () {
   var HOLD = 3500;
-  var S = [
+  var FALLBACK = [
     { t: 'Dream 2000 — Sales', n: 'Dream 2000', m: '221.4M sales · +22.1% YoY', img: 'https://cdn.jsdelivr.net/gh/Zeyada0/dream-2000-dashboard@main/images/01-sales.jpg' },
     { t: 'Venus Electric — Overview', n: 'Venus Electric', m: '3.88M sales · 5.8K invoices', img: './venus-overview-T8nR4wLc.jpg' },
     { t: 'Sallah Call Center — Call Performance', n: 'Sallah Call Center', m: '1.74M calls · 1.32% abandon', img: './sallah-calls-lW1W0s81.jpg' },
@@ -93,8 +93,51 @@ await import('./index-ext19.js');
     { t: 'Baladna Supply Chain — Overview', n: 'Baladna Supply Chain', m: '4.6M distributed · 96.5% of target', img: './baladna-overview-W2nQ8vR5.jpg' },
     { t: 'Adidas US — Overview', n: 'Adidas US Sales', m: '$899.9M sales · 42.3% margin', img: './adidas-overview-DPO6ELVO.jpg', fit: true }
   ];
+  var S = FALLBACK;
   var started = false;
-  var seq = 0, timer = null, currentShow = null;
+
+  /* Build the slides from the projects the site itself renders, so anything added
+     from the admin page shows up in the hero with no extra step. */
+  function collect() {
+    var cards = [].slice.call(document.querySelectorAll('.pf-project'));
+    var out = [];
+    cards.forEach(function (card) {
+      var h = card.querySelector('h3');
+      var gal = card.querySelector('.pf-gallery');
+      if (!h || !gal) return;
+      var title = h.textContent.trim();
+      if (!title) return;
+      var seen = {}, shots = [];
+      [].slice.call(gal.querySelectorAll('img')).forEach(function (img) {
+        var src = img.currentSrc || img.src || img.getAttribute('src') || '';
+        if (!src || seen[src]) return;
+        var btn = img.closest('button');
+        var labEl = btn ? btn.querySelector('.pf-shot-label') : null;
+        seen[src] = 1;
+        shots.push({ src: src, label: labEl ? labEl.textContent.trim() : '' });
+      });
+      if (!shots.length) return;
+      var pick = null;
+      for (var i = 0; i < shots.length; i++) {
+        if (!/^(home|cover|الرئيسية|الغلاف)$/i.test(shots[i].label)) { pick = shots[i]; break; }
+      }
+      if (!pick) pick = shots[0];
+      var kp = [].slice.call(card.querySelectorAll('.pf-metrics div')).map(function (d) {
+        var v = d.querySelector('.pf-count') || d.querySelector('b');
+        var l = d.lastElementChild;
+        return { v: v ? v.textContent.trim() : '', l: l && l !== v ? l.textContent.trim() : '' };
+      }).filter(function (k) { return k.v; }).slice(0, 2);
+      var metric = kp.map(function (k) {
+        var lab = k.l.replace(/\s*\([^)]*\)/g, '').trim();
+        if (lab.length > 26) lab = lab.slice(0, 25).replace(/[\s,]+$/, '') + '…';
+        return k.v + (lab ? ' ' + lab : '');
+      }).join(' · ');
+      var short = title.replace(/\s+(?:Sales and Operations\s+)?Dashboards?$/i, '').replace(/\s+Sales$/i, '').trim() || title;
+      out.push({ t: short + (pick.label ? ' — ' + pick.label : ''), n: short, m: metric, img: pick.src });
+    });
+    return out.length ? out : null;
+  }
+  var seq = 0, timer = null, currentShow = null, usedFallback = false;
 
   function tick() { if (!currentShow) return; seq = (seq + 1) % S.length; currentShow(seq); }
   function start() { if (timer) return; timer = setInterval(tick, HOLD); }
@@ -147,6 +190,11 @@ await import('./index-ext19.js');
       var d = document.createElement('div');
       d.className = 'hv5-slide' + (s.fit ? ' fit' : '');
       var img = document.createElement('img');
+      img.addEventListener('load', function () {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        var r = img.naturalWidth / img.naturalHeight;
+        d.classList.toggle('fit', r > 1.95 || r < 1.2);
+      });
       img.src = s.img; img.alt = ''; img.loading = i ? 'lazy' : 'eager';
       d.appendChild(img);
       screen.appendChild(d);
@@ -168,6 +216,7 @@ await import('./index-ext19.js');
       title.textContent = S[i].t; nameEl.textContent = S[i].n; metaEl.textContent = S[i].m;
     }
     currentShow = show;
+    window.__hv5slides = function () { return S; };
     show(seq % S.length);
 
     var fine = window.matchMedia('(hover:hover) and (pointer:fine)');
@@ -203,6 +252,10 @@ await import('./index-ext19.js');
     var vis = hero.querySelector('.pf-hero-visual');
     if (!vis) return;
     if (vis.querySelector('.hv5')) return;
+    var fromCards = collect();
+    S = fromCards || FALLBACK;
+    usedFallback = !fromCards;
+    seq = 0;
     var node = build();
     vis.appendChild(node);
     start();
@@ -222,6 +275,19 @@ await import('./index-ext19.js');
         mount();
         if (started || ++n > 60) clearInterval(iv);
       }, 250);
+    }
+    /* the projects list arrives from content.json after the hero is built, so if the
+       first build had to use the built-in list, rebuild as soon as the cards exist. */
+    if (usedFallback) {
+      var pw = setInterval(function () {
+        if (!document.querySelector('.pf-project')) return;
+        clearInterval(pw);
+        if (!usedFallback) return;
+        var old = document.querySelector('.pf-hero .hv5');
+        if (old) old.remove();
+        started = false;
+        mount();
+      }, 300);
     }
     /* the site is a React app: switching language re-renders the hero and drops the
        window node, so keep watching and put it back. */
