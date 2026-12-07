@@ -94,6 +94,8 @@ await import('./index-ext19.js');
     { t: 'Adidas US — Overview', n: 'Adidas US Sales', m: '$899.9M sales · 42.3% margin', img: './adidas-overview-DPO6ELVO.jpg', fit: true }
   ];
   var S = FALLBACK;
+  /* the seven projects that were already on the site when this shipped: their hero image stays as it is */
+  var PINNED = { dream2000: 1, venus: 1, sallah: 1, hypermarket: 1, service: 1, baladna: 1, adidas: 1 };
   var started = false;
 
   /* Build the slides from the projects the site itself renders, so anything added
@@ -117,9 +119,23 @@ await import('./index-ext19.js');
         shots.push({ src: src, label: labEl ? labEl.textContent.trim() : '' });
       });
       if (!shots.length) return;
+      /* Cover pages are skipped everywhere. The seven projects already on the site keep
+         exactly the image they show today (pinned by anchor id, so nothing we already
+         approved can drift). Anything added from now on takes the second page, because
+         the first upload is always the Home screen. */
+      function isCover(l) { return /^(home|cover|الرئيسية|الغلاف)$/i.test((l || '').trim()); }
+      function firstReal() {
+        for (var i = 0; i < shots.length; i++) if (!isCover(shots[i].label)) return shots[i];
+        return shots[0];
+      }
+      var anchorEl = card.querySelector('.pf-anchor');
+      var anchorId = anchorEl ? (anchorEl.id || '') : '';
+      var pinned = !!PINNED[anchorId];
       var pick = null;
-      for (var i = 0; i < shots.length; i++) {
-        if (!/^(home|cover|الرئيسية|الغلاف)$/i.test(shots[i].label)) { pick = shots[i]; break; }
+      if (!pinned && shots.length >= 2) {
+        pick = isCover(shots[1].label) ? firstReal() : shots[1];
+      } else {
+        pick = firstReal();
       }
       if (!pick) pick = shots[0];
       var kp = [].slice.call(card.querySelectorAll('.pf-metrics div')).map(function (d) {
