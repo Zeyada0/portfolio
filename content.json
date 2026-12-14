@@ -72,6 +72,79 @@
       ],
       "video": "./vid-dream2000-d2k7a91c.mp4",
       "poster": "./vid-dream2000-poster-d2k7a91c.jpg"
+    },
+    {
+      "id": "we",
+      "category": "powerbi",
+      "number": "2",
+      "title": "WE Subscriptions and Consumption Dashboard",
+      "tool": "Power BI",
+      "pages": "6 pages",
+      "theme": "navy",
+      "tags": [
+        "DAX",
+        "HTML Content Visuals",
+        "Subscriptions Analytics",
+        "KPI Tracking",
+        "Churn & Renewal"
+      ],
+      "summary": "A six-page report for Telecom Egypt (WE) on one canvas: the subscriber base, how much of each allowance is actually used, what comes in and what is still owed, and what the stores sell. The pages are home, ground packages, mobile, subscribers, revenue and store.",
+      "impact": "Shows that revenue growth is coming from usage and price, not from new lines. Revenue reached 60.35M in the latest month, up 3.95% on the month before and 84.8% since the first month in the report, while active lines moved 1.95%. The registered base is 101,400 against 77,788 active lines, and that 23,612 gap is not this month's loss: churn is 1.96% and renewal 98.0%.",
+      "highlights": [
+        "Home: revenue, active lines, average invoice and the share of lines over quota in one look, each with its monthly trend behind it.",
+        "Ground packages: 11.33M GB of 14.72M in use, 76.8%, at 235.6 GB per line against a 306 GB allowance. 14,306 lines went past their quota, 29.74%, and drew 845,679 GB of excess.",
+        "Mobile: 37.17% of lines go over quota against 29.74% on ground. The average line uses 42.4 GB of a 51.4 GB allowance, so the average line is not the problem: a minority runs far past its bundle and adds up to 137,728 GB.",
+        "Subscribers: 101,400 registered against 77,788 active, churn 1.96% and renewal 98.0%. Collections are 93.6% of the month, 56.49M, with 3.50M overdue and 356K unpaid spread over 701 invoices.",
+        "Revenue: mobile brings 27.97M from 29,683 lines, 46.3% of revenue, and the top third of governorates is 71.0% of it, Cairo alone 18.07M.",
+        "Store: units fell 13.12% to 2,251 and revenue 12.65% to 23.15M while the average order barely moved at 11,967.9, down 1.36%. Accessories are 60.6% of units and phones 28.7%, but a phone order averages 38,715 against 11,967 across the store."
+      ],
+      "metrics": [
+        {
+          "value": "60.35M",
+          "label": "Revenue"
+        },
+        {
+          "value": "77,788",
+          "label": "Active lines"
+        },
+        {
+          "value": "775.84",
+          "label": "Average invoice"
+        },
+        {
+          "value": "32.57%",
+          "label": "Lines over quota"
+        }
+      ],
+      "github": "https://github.com/Zeyada0/we-subscriptions-dashboard",
+      "shots": [
+        {
+          "src": "./we-home-c8608909.jpg",
+          "label": "Home"
+        },
+        {
+          "src": "./we-ground-bba2a421.jpg",
+          "label": "Ground packages"
+        },
+        {
+          "src": "./we-mobile-a3a31712.jpg",
+          "label": "Mobile"
+        },
+        {
+          "src": "./we-subscribers-e959fa9b.jpg",
+          "label": "Subscribers"
+        },
+        {
+          "src": "./we-revenue-628aa40b.jpg",
+          "label": "Revenue"
+        },
+        {
+          "src": "./we-store-39b29a9f.jpg",
+          "label": "Store"
+        }
+      ],
+      "video": "./vid-we-6f36975d.mp4",
+      "poster": "./vid-we-poster-6f36975d.jpg"
     }
   ],
   "certs": [],
@@ -119,7 +192,24 @@
       "Return rate": "نسبة المرتجعات",
       "Power BI visuals that render custom HTML and CSS, used here for the animated KPI and insight cards.": "فيجوالز في Power BI بتعرض HTML وCSS مخصص، استخدمناها هنا لكروت المؤشرات والرؤى المتحركة.",
       "Reading sales, margin, customers, delivery and returns together to see what drives a retail business.": "قراءة المبيعات والهامش والعملاء والتوصيل والمرتجعات مع بعض عشان نفهم إيه اللي بيحرك تجارة التجزئة.",
-      "Total profit": "إجمالي الربح"
+      "Total profit": "إجمالي الربح",
+      "A six-page report for Telecom Egypt (WE) on one canvas: the subscriber base, how much of each allowance is actually used, what comes in and what is still owed, and what the stores sell. The pages are home, ground packages, mobile, subscribers, revenue and store.": "تقرير من ست صفحات للشركة المصرية للاتصالات (WE) على لوحة واحدة: قاعدة المشتركين، وقد إيه بنستخدم من الباقة فعلاً، والداخل والمتأخر، والمتجر بيبيع إيه. الصفحات هي الرئيسية والباقات الأرضية والموبايل والمشتركين والإيرادات والمتجر.",
+      "Shows that revenue growth is coming from usage and price, not from new lines. Revenue reached 60.35M in the latest month, up 3.95% on the month before and 84.8% since the first month in the report, while active lines moved 1.95%. The registered base is 101,400 against 77,788 active lines, and that 23,612 gap is not this month's loss: churn is 1.96% and renewal 98.0%.": "بيوضح إن نمو الإيراد جاي من الاستهلاك والسعر مش من خطوط جديدة. الإيراد وصل 60.35 مليون في آخر شهر، بزيادة 3.95% عن الشهر اللي قبله و84.8% من أول شهر في التقرير، في حين إن الخطوط النشطة اتحركت 1.95% بس. القاعدة المسجلة 101,400 مقابل 77,788 خط نشط، والفرق 23,612 مش خسارة الشهر ده: نسبة التسرب 1.96% والتجديد 98.0%.",
+      "Home: revenue, active lines, average invoice and the share of lines over quota in one look, each with its monthly trend behind it.": "الرئيسية: الإيراد والخطوط النشطة ومتوسط الفاتورة ونسبة الخطوط اللي عدّت الباقة في نظرة واحدة، ومع كل رقم اتجاهه الشهري وراه.",
+      "Ground packages: 11.33M GB of 14.72M in use, 76.8%, at 235.6 GB per line against a 306 GB allowance. 14,306 lines went past their quota, 29.74%, and drew 845,679 GB of excess.": "الباقات الأرضية: 11.33 مليون جيجا مستخدمة من 14.72 مليون، بنسبة 76.8%، بمعدل 235.6 جيجا للخط مقابل سعة 306 جيجا. و14,306 خط عدّى الباقة، 29.74%، سحبوا 845,679 جيجا زيادة.",
+      "Mobile: 37.17% of lines go over quota against 29.74% on ground. The average line uses 42.4 GB of a 51.4 GB allowance, so the average line is not the problem: a minority runs far past its bundle and adds up to 137,728 GB.": "الموبايل: 37.17% من الخطوط بتعدي الباقة مقابل 29.74% في الأرضي. متوسط الخط بيستخدم 42.4 جيجا من سعة 51.4 جيجا، يعني المتوسط نفسه مش المشكلة: نسبة قليلة بتتجاوز الباقة بكتير وبتجمع 137,728 جيجا.",
+      "Subscribers: 101,400 registered against 77,788 active, churn 1.96% and renewal 98.0%. Collections are 93.6% of the month, 56.49M, with 3.50M overdue and 356K unpaid spread over 701 invoices.": "المشتركين: 101,400 مسجل مقابل 77,788 نشط، والتسرب 1.96% والتجديد 98.0%. التحصيل 93.6% من الشهر، 56.49 مليون، مع 3.50 مليون متأخر و356 ألف غير مدفوع موزعين على 701 فاتورة.",
+      "Revenue: mobile brings 27.97M from 29,683 lines, 46.3% of revenue, and the top third of governorates is 71.0% of it, Cairo alone 18.07M.": "الإيرادات: الموبايل بيجيب 27.97 مليون من 29,683 خط، يعني 46.3% من الإيراد، وتلت المحافظات الأعلى بيمثل 71.0% منه، والقاهرة لوحدها 18.07 مليون.",
+      "Store: units fell 13.12% to 2,251 and revenue 12.65% to 23.15M while the average order barely moved at 11,967.9, down 1.36%. Accessories are 60.6% of units and phones 28.7%, but a phone order averages 38,715 against 11,967 across the store.": "المتجر: الوحدات نزلت 13.12% لـ 2,251 والإيراد 12.65% لـ 23.15 مليون، ومتوسط الطلب اتحرك بالعافية عند 11,967.9 بنزول 1.36%. الإكسسوارات 60.6% من الوحدات والموبايلات 28.7%، بس طلب الموبايل متوسطه 38,715 مقابل 11,967 على مستوى المتجر.",
+      "Revenue": "الإيراد",
+      "Active lines": "الخطوط النشطة",
+      "Average invoice": "متوسط الفاتورة",
+      "Lines over quota": "خطوط عدّت الباقة",
+      "Ground packages": "الباقات الأرضية",
+      "Mobile": "الموبايل",
+      "Subscribers": "المشتركين",
+      "Store": "المتجر",
+      "View on GitHub": "شوفه على GitHub"
     },
     "tips": {
       "Python": "Programming language used to clean, analyze and automate work with data.",
@@ -154,7 +244,8 @@
     },
     "order": {
       "projects": [
-        "dream2000"
+        "dream2000",
+        "we"
       ]
     },
     "edits": {
