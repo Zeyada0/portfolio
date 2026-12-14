@@ -295,6 +295,49 @@
       "baladna": {
         "video": "./vid-baladna-81dbe290.mp4",
         "poster": "./vid-baladna-poster-81dbe290.jpg"
+      },
+      "we": {
+        "title": "WE Subscriptions and Consumption Dashboard",
+        "tool": "Power BI",
+        "pages": "6 pages",
+        "summary": "A six-page report for Telecom Egypt (WE) on one canvas: the subscriber base, how much of each allowance is actually used, what comes in and what is still owed, and what the stores sell. The pages are home, ground packages, mobile, subscribers, revenue and store.",
+        "highlights": [
+          "Home: revenue, active lines, average invoice and the share of lines over quota in one look, each with its monthly trend behind it.",
+          "Ground packages: 11.33M GB of 14.72M in use, 76.8%, at 235.6 GB per line against a 306 GB allowance. 14,306 lines went past their quota, 29.74%, and drew 845,679 GB of excess.",
+          "Mobile: 37.17% of lines go over quota against 29.74% on ground. The average line uses 42.4 GB of a 51.4 GB allowance, so the average line is not the problem: a minority runs far past its bundle and adds up to 137,728 GB.",
+          "Subscribers: 101,400 registered against 77,788 active, churn 1.96% and renewal 98.0%. Collections are 93.6% of the month, 56.49M, with 3.50M overdue and 356K unpaid spread over 701 invoices.",
+          "Revenue: mobile brings 27.97M from 29,683 lines, 46.3% of revenue, and the top third of governorates is 71.0% of it, Cairo alone 18.07M.",
+          "Store: units fell 13.12% to 2,251 and revenue 12.65% to 23.15M while the average order barely moved at 11,967.9, down 1.36%. Accessories are 60.6% of units and phones 28.7%, but a phone order averages 38,715 against 11,967 across the store."
+        ],
+        "impact": "Shows that revenue growth is coming from usage and price, not from new lines. Revenue reached 60.35M in the latest month, up 3.95% on the month before and 84.8% since the first month in the report, while active lines moved 1.95%. The registered base is 101,400 against 77,788 active lines, and that 23,612 gap is not this month's loss: churn is 1.96% and renewal 98.0%.",
+        "tags": [
+          "DAX",
+          "HTML Content Visuals",
+          "Subscriptions Analytics",
+          "KPI Tracking",
+          "Churn & Renewal"
+        ],
+        "metrics": [
+          {
+            "value": "60.35M",
+            "label": "Revenue"
+          },
+          {
+            "value": "77,788",
+            "label": "Active lines"
+          },
+          {
+            "value": "775.84",
+            "label": "Average invoice"
+          },
+          {
+            "value": "32.57%",
+            "label": "Lines over quota"
+          }
+        ],
+        "linkedin": "",
+        "github": "https://github.com/Zeyada0/we-subscriptions-dashboard",
+        "theme": "midnight"
       }
     },
     "hidden": [],
